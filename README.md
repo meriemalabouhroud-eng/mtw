@@ -1,20 +1,21 @@
 # MTW
 
-A web platform for rating movies.
+A web app for discovering popular movies and managing a personal watchlist.
 
 ## Features
 
-- Browse movies
-- Rate movies and write reviews
-- [User sign-up and login]
-- [Search and filter by genre]
-- [Add any other feature you built]
+- Browse popular movies (data from the TMDB API)
+- Create an account and log in
+- Add movies to a personal watchlist and remove them
+- View your profile
+- Delete your account
 
 ## Tech Stack
 
-- **Frontend:** [React / HTML-CSS-JS / etc.]
-- **Backend:** [Node.js / Django / PHP / etc.]
-- **Database:** [MySQL / MongoDB / PostgreSQL / etc.]
+- **Backend:** Python, Flask
+- **Database:** SQLite
+- **Frontend:** HTML templates served by Flask
+- **External API:** [The Movie Database (TMDB)](https://www.themoviedb.org/)
 
 ## Getting Started
 
@@ -25,17 +26,39 @@ A web platform for rating movies.
    ```
 2. Install dependencies:
    ```bash
-   [npm install]
+   pip install -r requirements.txt
    ```
-3. Create a `.env` file based on `.env.example` and fill in your values.
-4. Start the app:
+3. Get a free API key from TMDB, then create a `.env` file:
+   ```
+   TMDB_API_KEY=your_key_here
+   ```
+4. Create the database (see `schema.sql`):
    ```bash
-   [npm start]
+   sqlite3 movie.db < schema.sql
    ```
+5. Start the app:
+   ```bash
+   python app.py
+   ```
+6. Open http://127.0.0.1:5000
 
-## Screenshots
+## API Endpoints
 
-![Home page](screenshots/home.png)
+| Method | Route | Description |
+|--------|-------|-------------|
+| GET | `/movies` | Popular movies from TMDB |
+| POST | `/register` | Create an account |
+| POST | `/login` | Log in |
+| GET | `/profile/<user_id>` | User profile |
+| POST | `/watchlist` | Add a movie to the watchlist |
+| GET | `/watchlist/<user_id>` | Get a user's watchlist |
+| DELETE | `/watchlist/<id>` | Remove a movie |
+| DELETE | `/account/<user_id>` | Delete an account |
+
+## Roadmap
+
+- Movie ratings and reviews
+- Search and genre filters
 
 ## Contributing
 
@@ -43,4 +66,4 @@ Contributions are welcome. Open an issue to report a bug or suggest a feature, o
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License.S
