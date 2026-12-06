@@ -59,6 +59,7 @@ A web app for discovering popular movies and managing a personal watchlist.
 
 - Movie ratings and reviews
 - Search and genre filters
+- Password hashing and proper authentication
 
 ## Contributing
 
@@ -66,4 +67,4 @@ Contributions are welcome. Open an issue to report a bug or suggest a feature, o
 
 ## License
 
-This project is licensed under the MIT License.S
+This project is licensed under the MIT License.
